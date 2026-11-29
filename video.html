@@ -5,65 +5,353 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ANDER — Official Videos</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { background-color: #000000; color: #ffffff; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.6; }
-    body { background-color: #000000; color: #ffffff; }
+    body { background-color: #000000; color: #ffffff; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; position: relative; }
     a { color: inherit; text-decoration: none; }
 
+    /* Latar Belakang Luar Angkasa (Planet, Bulan, Bintang) */
+    #space-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 35%, #090b12 0%, #000000 78%);
+    }
+
+    /* Top Bar */
     .top-bar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       display: flex; justify-content: space-between; align-items: center;
-      padding: 1.5rem 2.5rem; background: rgba(0, 0, 0, 0.95);
-      backdrop-filter: blur(8px); border-bottom: 1px solid #1a1a1a;
+      padding: 1.4rem 2.5rem; background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .artist-mark { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.25em; }
-    .menu-items { display: flex; gap: 2.5rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.18em; color: #aaaaaa; }
+    .artist-mark { font-size: 1.2rem; font-weight: 900; letter-spacing: 0.25em; }
+    .menu-items { display: flex; gap: 2.25rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.18em; color: #888888; }
     .menu-items a:hover, .menu-items a.active { color: #ffffff; text-decoration: underline; text-underline-offset: 5px; }
 
-    .main-container { max-width: 1000px; margin: 0 auto; padding: 8rem 2rem 5rem; }
-    .page-title { font-size: 2rem; font-weight: 900; letter-spacing: 0.2em; margin-bottom: 3rem; border-bottom: 1px solid #ffffff; padding-bottom: 1rem; }
-
-    .video-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 6rem; }
-    .video-card { border: 1px solid #333333; background: #0a0a0a; display: flex; flex-direction: column; transition: border-color 0.2s; }
-    .video-card:hover { border-color: #ffffff; }
-    .video-poster { aspect-ratio: 16 / 9; background-color: #141414; background-size: cover; background-position: center; border-bottom: 1px solid #333333; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 900; letter-spacing: 0.2em; }
-    .video-meta { padding: 1.25rem; }
-    .video-meta h4 { font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.3rem; }
-    .video-meta span { font-size: 0.75rem; color: #888888; font-weight: 700; letter-spacing: 0.1em; }
-
-    /* Footer Terstruktur Rapi */
-    .site-footer {
-      border-top: 1px solid #333333;
-      padding-top: 2rem;
+    /* Konten Utama di Atas Canvas */
+    .main-container {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 7.5rem 2rem 3rem;
       display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3.5rem;
+    }
+
+    .page-title {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      margin-bottom: 1.75rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      text-transform: uppercase;
+    }
+
+    /* Wadah Pemutar Video Utama */
+    .video-stage {
+      padding: 1.5rem;
+      margin-bottom: 2.25rem;
+      background: rgba(10, 10, 14, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .video-stage-header {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 1rem;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: #777777;
-      align-items: center;
+      gap: 0.75rem;
     }
-    .footer-links a:hover {
+
+    .video-stage-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .video-stage-meta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #9a9aa2;
+    }
+
+    .video-player-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(14, 14, 20, 0.92);
+    }
+
+    .video-player-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-stage-placeholder {
+      width: 100%;
+      height: 100%;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 1rem;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .video-stage-placeholder-box {
+      padding: 1.5rem 2rem;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .yt-open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #000000;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .yt-open-btn:hover,
+    .yt-open-btn:focus-visible {
+      background: #e4e4e7;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    /* Grid Daftar Video */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .video-card {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(10, 10, 14, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      text-align: left;
       color: #ffffff;
-      text-decoration: underline;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .video-card:hover,
+    .video-card:focus-visible {
+      border-color: rgba(255, 255, 255, 0.45);
+      background: rgba(18, 18, 25, 0.88);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .video-card.is-selected {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .video-poster {
+      aspect-ratio: 16 / 9;
+      background-color: #14141a;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      color: #e4e4e7;
+    }
+
+    .video-meta {
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .video-meta h4 {
+      font-size: 1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.2rem;
+    }
+
+    .video-meta span {
+      display: block;
+      font-size: 0.72rem;
+      color: #9a9aa2;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .video-badge {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #d4d4d8;
+      flex-shrink: 0;
+    }
+
+    .video-card.is-selected .video-badge {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    /* Footer Model Kapsul + Ikon Sosial & Toko Musik */
+    .site-footer {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.6rem 1rem 0.4rem;
+      text-align: center;
+    }
+
+    .site-footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+    }
+
+    .footer-media-icons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+    }
+
+    .footer-icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #8e8e95;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-icon-link svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .footer-icon-link:hover,
+    .footer-icon-link:focus-visible {
+      color: #ffffff;
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .footer-links a {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #9a9aa0;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 999px;
+      background: rgba(12, 12, 14, 0.55);
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.08);
+      outline: none;
+    }
+
+    .copyright {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: #6e6e75;
     }
 
     @media (max-width: 768px) {
       .video-grid { grid-template-columns: 1fr; }
+      .video-stage { padding: 1.1rem; }
       .top-bar { padding: 1.25rem 1.5rem; }
       .menu-items { gap: 1.25rem; }
-      .main-container { padding: 7rem 1.5rem 4rem; }
-      .site-footer { flex-direction: column; text-align: center; gap: 0.75rem; }
+      .main-container { padding: 6.75rem 1.25rem 2.5rem; gap: 3rem; }
+      .footer-media-icons { gap: 0.9rem; }
+      .footer-links { gap: 0.5rem; }
     }
   </style>
 </head>
 <body id="video-page">
+  <canvas id="space-bg" aria-hidden="true"></canvas>
 
   <header class="top-bar">
     <a href="index.html" class="artist-mark">ANDER</a>
-    <nav class="menu-items">
+    <nav class="menu-items" aria-label="Primary Navigation">
       <a href="index.html" class="nav-home">HOME</a>
       <a href="music.html">MUSIC</a>
       <a href="video.html" class="active">VIDEO</a>
@@ -72,33 +360,70 @@
   </header>
 
   <main class="main-container">
-    <h1 class="page-title">VIDEOS</h1>
-    
-    <div class="video-grid" id="videoGrid">
-      <a href="https://www.youtube.com" target="_blank" rel="noopener" class="video-card">
-        <div class="video-poster">WATCH ON YOUTUBE</div>
-        <div class="video-meta">
-          <h4>TORU RE</h4>
-          <span>ANDER &bull; YOUTUBE</span>
-        </div>
-      </a>
-      <a href="https://www.youtube.com" target="_blank" rel="noopener" class="video-card">
-        <div class="video-poster">WATCH ON YOUTUBE</div>
-        <div class="video-meta">
-          <h4>Kwiregtori</h4>
-          <span>ANDER &bull; YOUTUBE</span>
-        </div>
-      </a>
-    </div>
+    <section>
+      <h1 class="page-title">VIDEOS</h1>
 
-     <!-- Footer yang Telah Dirapikan -->
+      <div class="video-stage" id="videoStage">
+        <div class="video-stage-header">
+          <h2 class="video-stage-title" id="videoStageTitle">Sogdai Ya</h2>
+          <span class="video-stage-meta" id="videoStageMeta">ANDER &bull; YOUTUBE</span>
+        </div>
+        <div class="video-player-frame" id="videoPlayerFrame"></div>
+      </div>
+
+      <div class="video-grid" id="videoGrid"></div>
+    </section>
+
     <footer class="site-footer">
-      <p class="copyright">&copy; <span id="year">2026</span> Ferwap Music Entertainment. All Rights Reserved.</p>
+      <div class="footer-media-icons" aria-label="Music Stores and Social Media">
+        <!-- Spotify -->
+        <a href="https://open.spotify.com/artist/4M9kCzOOtJrz94ZlqyiZ5g" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Spotify" title="Spotify">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.521 17.34c-.24.359-.721.48-1.081.24-2.999-1.8-6.78-2.221-11.22-1.2-.42.12-.84-.18-.96-.6-.12-.42.18-.84.6--.96 4.801-1.08 9.001-.6 12.36 1.44.36.24.48.72.3 1.08zm1.44-3.84c-.3.48-.9.6-1.38.3-3.42-2.1-8.58-2.7-12.6-1.5-.54.18-1.08-.12-1.26-.66-.18-.54.12-1.08.66-1.26 4.56-1.38 10.32-.72 14.34 1.74.48.3.6 9-.06 1.38zm.12-4.02C15 7.32 8.7 7.08 5.04 8.22c-.66.18-1.38-.18-1.56-.84-.18-.66.18-1.38.84-1.56C8.7 4.5 15.9 4.8 20.28 7.38c.6.36.78 1.14.42 1.74-.36.6-1.14.78-1.74.42z"/></svg>
+        </a>
+        <!-- TIDAL -->
+        <a href="https://tidal.com/artist/ander/84814563" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="TIDAL" title="TIDAL">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6L8.4 7.2 12 10.8l3.6-3.6L12 3.6zm-7.2 3.6L1.2 10.8l3.6 3.6 3.6-3.6-3.6-3.6zm14.4 0l-3.6 3.6 3.6 3.6 3.6-3.6-3.6-3.6zM12 10.8l-3.6 3.6L12 18l3.6-3.6L12 10.8z"/></svg>
+        </a>
+        <!-- YouTube Music -->
+        <a href="https://music.youtube.com" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="YouTube Music" title="YouTube Music">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-12.744c-3.108 0-5.64 2.532-5.64 5.64s2.532 5.64 5.64 5.64 5.64-2.532 5.64-5.64-2.532-5.64-5.64-5.64zm-2.4 8.736V8.904L15.3 12l-5.7 3.096z"/></svg>
+        </a>
+        <!-- Amazon Music -->
+        <a href="https://music.amazon.com" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Amazon Music" title="Amazon Music">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.958 10.164c0-1.136.028-2.081-.549-2.888-.46-.647-1.189-1.038-2.013-1.038-1.27 0-2.011.976-2.189 2.416-.035.284-.242.478-.526.443l-2.613-.284c-.254-.036-.466-.241-.417-.495C6.245 5.915 8.483 4.5 11.491 4.5c1.539 0 3.55.41 4.763 1.573 1.539 1.436 1.391 3.35 1.391 5.435v4.922c0 1.482.614 2.133 1.192 2.937.204.284.248.625-.006.833-.638.534-1.771 1.531-2.393 2.081-.223.198-.556.167-.754-.061-.738-.863-1.147-1.269-1.529-1.825-1.31 1.335-2.238 1.724-3.953 1.724-2.019 0-3.591-1.246-3.591-3.743 0-1.933 1.047-3.249 2.539-3.9 1.306-.575 3.133-.679 4.507-.835zm.012 1.844c-1.036.122-2.405.243-3.363.658-.867.367-1.375 1.038-1.375 1.988 0 1.038.663 1.744 1.572 1.744.918 0 1.748-.581 2.294-1.464.513-.832.572-1.744.572-2.926zM21.48 18.678c-2.642 1.951-6.473 2.99-9.767 2.99-4.614 0-8.769-1.706-11.908-4.542-.246-.222-.026-.525.268-.354 3.389 1.971 7.579 3.158 11.906 3.158 2.918 0 6.126-.605 9.076-1.856.445-.188.818.293.425.502z"/></svg>
+        </a>
+        <!-- Deezer -->
+        <a href="https://www.deezer.com" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Deezer" title="Deezer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.81 4.16h3.03v2.48h-3.03V4.16zm0 3.31h3.03v2.48h-3.03V7.47zm0 3.31h3.03v2.48h-3.03v-2.48zm-3.76 0h3.03v2.48h-3.03v-2.48zm0 3.31h3.03v2.48h-3.03v-2.48zm3.76 0h3.03v2.48h-3.03v-2.48zm0 3.31h3.03v2.48h-3.03V17.4zm-3.76 0h3.03v2.48h-3.03V17.4zm-3.76 0h3.03v2.48h-3.03V17.4zm-3.77 0h3.03v2.48H7.52V17.4zm-3.76 0H6.8v2.48H3.76V17.4zm7.53-3.31h3.03v2.48h-3.03v-2.48zm-3.77 0h3.03v2.48H7.52v-2.48zm-3.76 0H6.8v2.48H3.76v-2.48zm7.53-3.31h3.03v2.48h-3.03v-2.48zm-3.77 0h3.03v2.48H7.52v-2.48zm3.77-3.31h3.03v2.48h-3.03V7.47z"/></svg>
+        </a>
+        <!-- SoundCloud -->
+        <a href="https://soundcloud.com" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="SoundCloud" title="SoundCloud">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.56 8.874v7.972h8.768c1.012 0 1.672-.737 1.672-1.75 0-.968-.703-1.693-1.672-1.693-.219 0-.421.044-.615.105-.193-2.294-2.109-4.09-4.462-4.09-.615 0-1.195.132-1.723.369-.263-1.362-1.458-2.39-2.898-2.39-.176 0-.343.026-.5.061v-.184zM9.872 9.48v7.366h.879V9.48h-.879zm-1.688 1.248v6.118h.879v-6.118h-.879zm-1.688.879v5.239h.879v-5.239h-.879zm-1.688.58v4.659h.879v-4.659h-.879zm-1.688.36v4.299h.879v-4.299h-.879zm-1.12.703v3.596h.615v-3.596h-.615z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        </a>
+        <!-- Facebook -->
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+        </a>
+        <!-- X / Twitter -->
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="X" title="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+
       <div class="footer-links">
-        <a href="https://ferwap.com/privacy">Privacy Policy</a> | 
-        <a href="https://ferwap.com/terms">Terms of Service</a> | 
+        <a href="https://ferwap.com/privacy">Privacy</a>
+        <a href="https://ferwap.com/terms">Terms</a>
         <a href="https://ferwap.com/copyright">Copyright</a>
       </div>
+      <p class="copyright">&copy; <span id="year">2026</span> Ferwap Music Entertainment</p>
     </footer>
   </main>
 
@@ -106,32 +431,334 @@
   <script>
     const SUPABASE_URL = "https://donsspcslvpzuphptmft.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRvbnNzcGNzbHZwenVwaHB0bWZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyNDMyMTMsImV4cCI6MjEwOTgxOTIxM30.P_V9vLXaUdoxY5EGMMQYrL4Ecjze_By6PI-hDj7jyH8";
-    const supabaseClient = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PROJECT_ID_ANDA") ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const supabaseClient =
+      window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PROJECT_ID_ANDA")
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
 
     const yearEl = document.getElementById("year");
     if (yearEl) {
       yearEl.textContent = new Date().getFullYear();
     }
 
-    async function initVideo() {
-      if (!supabaseClient) return;
-      const { data } = await supabaseClient.from("artist_releases").select("*").eq("artist_slug", "ander").eq("is_published", true).not("youtube_url", "is", null);
-      if (data && data.length > 0) {
-        document.getElementById("videoGrid").innerHTML = data.map(item => {
-          const posterStyle = item.cover_url ? `style="background-image: url('${encodeURI(item.cover_url)}')"` : "";
-          return `
-            <a href="${item.youtube_url}" target="_blank" rel="noopener" class="video-card">
-              <div class="video-poster" ${posterStyle}>${item.cover_url ? "" : "WATCH VIDEO"}</div>
-              <div class="video-meta">
-                <h4>${item.title}</h4>
-                <span>ANDER &bull; ${item.release_year || "2026"}</span>
-              </div>
-            </a>
-          `;
-        }).join("");
+    const fallbackVideos = [
+      {
+        id: "1",
+        title: "Sogdai Ya",
+        artist_name: "ANDER",
+        release_year: "2026",
+        youtube_url: "https://www.youtube.com"
+      }
+    ];
+
+    let videosData = fallbackVideos;
+    let activeVideoIndex = 0;
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function isValidHttpUrl(url) {
+      if (typeof url !== "string") return false;
+      const trimmed = url.trim();
+      return trimmed.length > 0 && /^https?:\/\//i.test(trimmed);
+    }
+
+    function extractYouTubeId(url) {
+      if (!isValidHttpUrl(url)) return "";
+      const match = url.trim().match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/i);
+      return match ? match[1] : "";
+    }
+
+    function renderVideoStage() {
+      const item = videosData[activeVideoIndex] || videosData[0];
+      if (!item) return;
+
+      const titleEl = document.getElementById("videoStageTitle");
+      const metaEl = document.getElementById("videoStageMeta");
+      const frameEl = document.getElementById("videoPlayerFrame");
+
+      titleEl.textContent = item.title || "Sogdai Ya";
+      metaEl.textContent = `${item.artist_name || "ANDER"} • ${item.release_year || "2026"}`;
+
+      const ytId = extractYouTubeId(item.youtube_url);
+      const targetUrl = isValidHttpUrl(item.youtube_url) ? item.youtube_url.trim() : "https://www.youtube.com";
+
+      if (ytId) {
+        frameEl.innerHTML = `
+          <iframe
+            src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy"
+            title="${escapeHtml(item.title)}"
+          ></iframe>
+        `;
+      } else {
+        const posterStyle = isValidHttpUrl(item.cover_url)
+          ? `style="background-image: url('${escapeHtml(item.cover_url.trim())}')"`
+          : "";
+        frameEl.innerHTML = `
+          <div class="video-stage-placeholder" ${posterStyle}>
+            <div class="video-stage-placeholder-box">
+              <span class="video-stage-meta">OFFICIAL VIDEO</span>
+              <h4>${escapeHtml(item.title)}</h4>
+              <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="yt-open-btn">Watch on YouTube</a>
+            </div>
+          </div>
+        `;
       }
     }
+
+    function renderVideoGrid() {
+      const gridEl = document.getElementById("videoGrid");
+
+      gridEl.innerHTML = videosData.map((item, idx) => {
+        const ytId = extractYouTubeId(item.youtube_url);
+        const thumbUrl = isValidHttpUrl(item.cover_url)
+          ? item.cover_url.trim()
+          : (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "");
+        const posterStyle = thumbUrl ? `style="background-image: url('${escapeHtml(thumbUrl)}')"` : "";
+        const isSelected = idx === activeVideoIndex;
+
+        return `
+          <button
+            type="button"
+            class="video-card ${isSelected ? "is-selected" : ""}"
+            data-video-index="${idx}"
+            aria-pressed="${isSelected ? "true" : "false"}"
+          >
+            <div class="video-poster" ${posterStyle}>${thumbUrl ? "" : "WATCH ON YOUTUBE"}</div>
+            <div class="video-meta">
+              <div>
+                <h4>${escapeHtml(item.title)}</h4>
+                <span>${escapeHtml(item.artist_name || "ANDER")} &bull; ${escapeHtml(item.release_year || "2026")}</span>
+              </div>
+              <span class="video-badge">${isSelected ? "Playing" : "Select"}</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      gridEl.querySelectorAll("[data-video-index]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeVideoIndex = Number(btn.getAttribute("data-video-index")) || 0;
+          renderVideoStage();
+          renderVideoGrid();
+        });
+      });
+    }
+
+    async function initVideo() {
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from("artist_releases")
+            .select("*")
+            .eq("artist_slug", "ander")
+            .eq("is_published", true)
+            .not("youtube_url", "is", null)
+            .order("sort_order", { ascending: true });
+
+          if (!error && Array.isArray(data) && data.length > 0) {
+            videosData = data;
+          }
+        } catch (err) {
+          console.warn("Using fallback videos:", err);
+        }
+      }
+
+      activeVideoIndex = 0;
+      renderVideoStage();
+      renderVideoGrid();
+    }
+
     initVideo();
+
+    // Animasi Bintang, Bulan, dan Planet dengan Respon Scroll Maju-Mundur
+    (() => {
+      const canvas = document.getElementById("space-bg");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let targetScroll = window.scrollY || 0;
+      let smoothScroll = targetScroll;
+      let lastScrollY = targetScroll;
+      let scrollDirection = 0;
+
+      const stars = [];
+      const STAR_COUNT = 130;
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initStars() {
+        stars.length = 0;
+        for (let i = 0; i < STAR_COUNT; i++) {
+          stars.push({
+            x: Math.random(),
+            y: Math.random(),
+            radius: 0.6 + Math.random() * 1.6,
+            baseAlpha: 0.25 + Math.random() * 0.7,
+            twinkleSpeed: 0.0012 + Math.random() * 0.0025,
+            phase: Math.random() * Math.PI * 2,
+            depth: 0.15 + Math.random() * 0.65,
+            driftX: (Math.random() - 0.5) * 0.00004
+          });
+        }
+      }
+
+      window.addEventListener("scroll", () => {
+        targetScroll = window.scrollY || 0;
+        const delta = targetScroll - lastScrollY;
+        if (Math.abs(delta) > 0.5) {
+          scrollDirection = Math.sign(delta);
+          lastScrollY = targetScroll;
+        }
+      }, { passive: true });
+
+      window.addEventListener("wheel", (e) => {
+        if (Math.abs(e.deltaY) > 1) {
+          scrollDirection = Math.sign(e.deltaY);
+          targetScroll += e.deltaY * 0.35;
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+      });
+
+      function drawStars(time, scrollOffset) {
+        for (const s of stars) {
+          s.x = (s.x + s.driftX + 1) % 1;
+          const twinkle = 0.5 + 0.5 * Math.sin(time * s.twinkleSpeed + s.phase);
+          const alpha = Math.max(0.08, Math.min(1, s.baseAlpha * (0.55 + 0.45 * twinkle)));
+
+          const px = s.x * width + scrollOffset * s.depth * 0.18;
+          const py = ((s.y * height - scrollOffset * s.depth * 0.25) % height + height) % height;
+
+          ctx.beginPath();
+          ctx.arc(px, py, s.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+
+      function drawMoon(time, scrollOffset) {
+        const baseX = width * 0.8;
+        const baseY = height * 0.22;
+        const floatY = Math.sin(time * 0.0009) * 8;
+
+        const mx = baseX + Math.sin(scrollOffset * 0.004) * 36 + scrollDirection * 6;
+        const my = baseY + floatY - scrollOffset * 0.14;
+        const radius = Math.min(width, height) * 0.068;
+
+        ctx.save();
+        ctx.translate(mx, my);
+
+        const glow = ctx.createRadialGradient(0, 0, radius * 0.6, 0, 0, radius * 2.4);
+        glow.addColorStop(0, "rgba(244, 244, 245, 0.22)");
+        glow.addColorStop(0.5, "rgba(212, 212, 216, 0.06)");
+        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        const moonGrad = ctx.createRadialGradient(-radius * 0.3, -radius * 0.3, radius * 0.15, 0, 0, radius);
+        moonGrad.addColorStop(0, "#ffffff");
+        moonGrad.addColorStop(0.75, "#d4d4d8");
+        moonGrad.addColorStop(1, "#71717a");
+
+        ctx.fillStyle = moonGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(82, 82, 91, 0.25)";
+        ctx.beginPath();
+        ctx.arc(-radius * 0.25, -radius * 0.1, radius * 0.18, 0, Math.PI * 2);
+        ctx.arc(radius * 0.28, radius * 0.2, radius * 0.13, 0, Math.PI * 2);
+        ctx.arc(radius * 0.08, -radius * 0.34, radius * 0.09, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawPlanet(time, scrollOffset) {
+        const baseX = width * 0.18;
+        const baseY = height * 0.72;
+        const floatY = Math.cos(time * 0.00075) * 10;
+
+        const px = baseX - Math.sin(scrollOffset * 0.0035) * 42 + scrollDirection * 5;
+        const py = baseY + floatY + scrollOffset * 0.12;
+        const radius = Math.min(width, height) * 0.085;
+
+        ctx.save();
+        ctx.translate(px, py);
+
+        ctx.save();
+        ctx.rotate(-0.28);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.24)";
+        ctx.lineWidth = Math.max(2, radius * 0.11);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, radius * 1.95, radius * 0.45, 0, Math.PI, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        const planetGrad = ctx.createRadialGradient(-radius * 0.35, -radius * 0.35, radius * 0.1, 0, 0, radius);
+        planetGrad.addColorStop(0, "#e4e4e7");
+        planetGrad.addColorStop(0.55, "#52525b");
+        planetGrad.addColorStop(1, "#18181b");
+
+        ctx.fillStyle = planetGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.rotate(-0.28);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
+        ctx.lineWidth = Math.max(2, radius * 0.11);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, radius * 1.95, radius * 0.45, 0, 0, Math.PI);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function render(time) {
+        smoothScroll += (targetScroll - smoothScroll) * 0.08;
+
+        ctx.clearRect(0, 0, width, height);
+        drawStars(time, smoothScroll);
+        drawMoon(time, smoothScroll);
+        drawPlanet(time, smoothScroll);
+
+        requestAnimationFrame(render);
+      }
+
+      resizeCanvas();
+      initStars();
+      requestAnimationFrame(render);
+    })();
   </script>
 </body>
 </html>
