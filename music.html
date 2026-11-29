@@ -45,53 +45,47 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 4rem;
+      gap: 3.5rem;
     }
 
     .page-title {
       font-size: clamp(1.75rem, 4vw, 2.35rem);
       font-weight: 900;
       letter-spacing: 0.2em;
-      margin-bottom: 2.25rem;
-      padding-bottom: 0.9rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 0.85rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.18);
       text-transform: uppercase;
     }
 
-    .catalog-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2.25rem;
-    }
-
-    .release-block {
+    /* Satu Wadah Player Utama (Spotify + TIDAL Berdampingan) */
+    .single-player-stage {
       padding: 1.5rem;
-      background: rgba(10, 10, 14, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 2.25rem;
+      background: rgba(10, 10, 14, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(8px);
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.2rem;
     }
 
-    .release-header {
+    .stage-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.75rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .release-title {
-      font-size: 1.3rem;
+    .stage-track-title {
+      font-size: 1.25rem;
       font-weight: 900;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    .release-meta {
+    .stage-track-sub {
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.16em;
@@ -99,21 +93,20 @@
       color: #9a9aa2;
     }
 
-    /* Grid 2 Kolom: Spotify (Kiri) & TIDAL (Kanan) */
     .dual-player-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
+      gap: 1.2rem;
     }
 
     .player-panel {
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(14, 14, 19, 0.92);
+      background: rgba(16, 16, 22, 0.92);
+      min-height: 250px;
       display: flex;
       flex-direction: column;
-      min-height: 250px;
     }
 
     .player-panel iframe {
@@ -124,7 +117,7 @@
       display: block;
     }
 
-    .player-fallback-card {
+    .player-card-box {
       flex: 1;
       padding: 1.25rem;
       display: flex;
@@ -133,71 +126,71 @@
       gap: 1rem;
     }
 
-    .panel-top-bar {
+    .panel-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
     }
 
-    .platform-badge {
+    .platform-tag {
       font-size: 0.68rem;
       font-weight: 900;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: #ffffff;
-      padding: 0.3rem 0.65rem;
+      padding: 0.28rem 0.65rem;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.06);
     }
 
-    .panel-preview-label {
-      font-size: 0.65rem;
+    .panel-mode-text {
+      font-size: 0.64rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #8e8e95;
     }
 
-    .panel-body {
+    .panel-main-row {
       display: flex;
       align-items: center;
       gap: 1rem;
     }
 
     .panel-cover {
-      width: 74px;
-      height: 74px;
+      width: 72px;
+      height: 72px;
       border-radius: 8px;
       background-color: #18181f;
       background-size: cover;
       background-position: center;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       display: grid;
       place-items: center;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 900;
       letter-spacing: 0.14em;
       color: #e4e4e7;
       flex-shrink: 0;
     }
 
-    .panel-info h5 {
+    .panel-meta h4 {
       font-size: 1rem;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       margin-bottom: 0.2rem;
     }
 
-    .panel-info p {
-      font-size: 0.78rem;
+    .panel-meta p {
+      font-size: 0.76rem;
       color: #a1a1aa;
       font-weight: 600;
     }
 
-    .panel-actions {
+    .panel-bottom-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -206,7 +199,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .store-cta {
+    .player-cta-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -214,38 +207,121 @@
       border-radius: 999px;
       background: #ffffff;
       color: #000000;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 900;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .store-cta:hover,
-    .store-cta:focus-visible {
+    .player-cta-btn:hover,
+    .player-cta-btn:focus-visible {
       background: #e4e4e7;
       transform: translateY(-1px);
       outline: none;
     }
 
-    .store-secondary-link {
-      font-size: 0.66rem;
+    .panel-platform-note {
+      font-size: 0.65rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #a1a1aa;
+      color: #9a9aa2;
     }
 
-    .store-secondary-link:hover {
+    /* Daftar Katalog Lagu (Pilih Lagu untuk Dimuat ke Player Utama) */
+    .catalog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .track-row {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: rgba(10, 10, 14, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      text-decoration: underline;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .track-row:hover,
+    .track-row:focus-visible {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(18, 18, 25, 0.85);
+      outline: none;
+    }
+
+    .track-row.is-selected {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .track-row-left {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .track-thumb {
+      width: 54px;
+      height: 54px;
+      background-color: #141418;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid;
+      place-items: center;
+      font-size: 0.6rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: #d4d4d8;
+      flex-shrink: 0;
+    }
+
+    .track-row-info h5 {
+      font-size: 1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .track-row-info span {
+      font-size: 0.74rem;
+      color: #9a9aa2;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .track-select-badge {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #d4d4d8;
+    }
+
+    .track-row.is-selected .track-select-badge {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
     }
 
     .loading-text {
       color: #9a9aa2;
       font-size: 0.85rem;
       letter-spacing: 0.08em;
-      padding: 1rem 0;
+      padding: 0.5rem 0;
     }
 
     /* Footer Model Kapsul + Ikon Sosial & Toko Musik */
@@ -342,7 +418,7 @@
     }
 
     @media (max-width: 768px) {
-      .release-block { padding: 1.1rem; }
+      .single-player-stage { padding: 1.1rem; }
       .top-bar { padding: 1.25rem 1.5rem; }
       .menu-items { gap: 1.25rem; }
       .main-container { padding: 6.75rem 1.25rem 2.5rem; gap: 3rem; }
@@ -368,8 +444,20 @@
     <section>
       <h1 class="page-title">MUSIC</h1>
 
+      <!-- Satu Wadah Player Utama (Spotify + TIDAL) -->
+      <div class="single-player-stage" id="singlePlayerStage">
+        <div class="stage-header">
+          <h2 class="stage-track-title" id="stageTitle">TORU RE</h2>
+          <span class="stage-track-sub" id="stageSub">ANDER &bull; SINGLE &bull; 2026</span>
+        </div>
+        <div class="dual-player-grid" id="dualPlayerGrid">
+          <p class="loading-text">Loading player...</p>
+        </div>
+      </div>
+
+      <!-- Daftar Lagu untuk Memilih Rilisan di Player Utama -->
       <div class="catalog-list" id="catalogList">
-        <p class="loading-text">Loading music catalog...</p>
+        <p class="loading-text">Loading catalog...</p>
       </div>
     </section>
 
@@ -446,6 +534,9 @@
       { id: "3", title: "Sogdai Ya", artist_name: "ANDER", release_type: "Single", release_year: "2026" }
     ];
 
+    let releasesData = fallbackReleases;
+    let activeIndex = 0;
+
     function escapeHtml(value) {
       return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
         "&": "&amp;",
@@ -482,19 +573,19 @@
       return "";
     }
 
-    function getSpotifyTargetUrl(item) {
+    function getSpotifyUrl(item) {
       if (isValidHttpUrl(item.spotify_url)) return item.spotify_url.trim();
       const q = encodeURIComponent(`${item.title} ${item.artist_name || "ANDER"}`.trim());
       return `https://open.spotify.com/search/${q}`;
     }
 
-    function getTidalTargetUrl(item) {
+    function getTidalUrl(item) {
       if (isValidHttpUrl(item.tidal_url)) return item.tidal_url.trim();
       const q = encodeURIComponent(`${item.title} ${item.artist_name || "ANDER"}`.trim());
       return `https://tidal.com/search?q=${q}`;
     }
 
-    function buildPlatformCard({ platformName, targetUrl, embedUrl, item, actionLabel }) {
+    function renderPlatformPanel({ platformName, targetUrl, embedUrl, item, ctaLabel }) {
       if (embedUrl) {
         return `
           <div class="player-panel">
@@ -511,37 +602,101 @@
       const safeCover = isValidHttpUrl(item.cover_url) ? escapeHtml(item.cover_url.trim()) : "";
       const coverStyle = safeCover ? `style="background-image: url('${safeCover}')"` : "";
       const coverText = safeCover ? "" : "ANDER";
-      const artistLabel = escapeHtml(item.artist_name || "ANDER");
 
       return `
         <div class="player-panel">
-          <div class="player-fallback-card">
-            <div class="panel-top-bar">
-              <span class="platform-badge">${escapeHtml(platformName)}</span>
-              <span class="panel-preview-label">Preview</span>
+          <div class="player-card-box">
+            <div class="panel-top-row">
+              <span class="platform-tag">${escapeHtml(platformName)}</span>
+              <span class="panel-mode-text">Preview</span>
             </div>
 
-            <div class="panel-body">
+            <div class="panel-main-row">
               <div class="panel-cover" ${coverStyle}>${coverText}</div>
-              <div class="panel-info">
-                <h5>${escapeHtml(item.title)}</h5>
-                <p>${artistLabel} &bull; ${escapeHtml(item.release_type || "Single")} (${escapeHtml(item.release_year || "2026")})</p>
+              <div class="panel-meta">
+                <h4>${escapeHtml(item.title)}</h4>
+                <p>${escapeHtml(item.artist_name || "ANDER")} &bull; ${escapeHtml(item.release_type || "Single")} (${escapeHtml(item.release_year || "2026")})</p>
               </div>
             </div>
 
-            <div class="panel-actions">
-              <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="store-cta">${escapeHtml(actionLabel)}</a>
-              <span class="store-secondary-link">${escapeHtml(platformName)}</span>
+            <div class="panel-bottom-row">
+              <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="player-cta-btn">${escapeHtml(ctaLabel)}</a>
+              <span class="panel-platform-note">${escapeHtml(platformName)}</span>
             </div>
           </div>
         </div>
       `;
     }
 
-    async function initMusic() {
-      const catalogEl = document.getElementById("catalogList");
-      let releases = fallbackReleases;
+    function renderStage() {
+      const item = releasesData[activeIndex] || releasesData[0];
+      if (!item) return;
 
+      const stageTitleEl = document.getElementById("stageTitle");
+      const stageSubEl = document.getElementById("stageSub");
+      const gridEl = document.getElementById("dualPlayerGrid");
+
+      stageTitleEl.textContent = item.title || "ANDER";
+      stageSubEl.textContent = `${item.artist_name || "ANDER"} • ${item.release_type || "Single"} • ${item.release_year || "2026"}`;
+
+      const spotifyPanel = renderPlatformPanel({
+        platformName: "Spotify",
+        targetUrl: getSpotifyUrl(item),
+        embedUrl: parseSpotifyEmbed(item.spotify_url),
+        item,
+        ctaLabel: "Open in Spotify"
+      });
+
+      const tidalPanel = renderPlatformPanel({
+        platformName: "TIDAL",
+        targetUrl: getTidalUrl(item),
+        embedUrl: parseTidalEmbed(item.tidal_url),
+        item,
+        ctaLabel: "Listen on TIDAL"
+      });
+
+      gridEl.innerHTML = `${spotifyPanel}${tidalPanel}`;
+    }
+
+    function renderCatalogList() {
+      const catalogEl = document.getElementById("catalogList");
+
+      catalogEl.innerHTML = releasesData.map((item, idx) => {
+        const safeCover = isValidHttpUrl(item.cover_url) ? escapeHtml(item.cover_url.trim()) : "";
+        const thumbStyle = safeCover ? `style="background-image: url('${safeCover}')"` : "";
+        const thumbLabel = safeCover ? "" : "ANDER";
+        const isSelected = idx === activeIndex;
+
+        return `
+          <button
+            type="button"
+            class="track-row ${isSelected ? "is-selected" : ""}"
+            data-track-index="${idx}"
+            aria-pressed="${isSelected ? "true" : "false"}"
+          >
+            <div class="track-row-left">
+              <div class="track-thumb" ${thumbStyle}>${thumbLabel}</div>
+              <div class="track-row-info">
+                <h5>${escapeHtml(item.title)}</h5>
+                <span>${escapeHtml(item.release_type || "Single")} &bull; ${escapeHtml(item.release_year || "2026")}</span>
+              </div>
+            </div>
+            <span class="track-select-badge">${isSelected ? "Playing in Stage" : "Select Track"}</span>
+          </button>
+        `;
+      }).join("");
+
+      catalogEl.querySelectorAll("[data-track-index]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeIndex = Number(btn.getAttribute("data-track-index")) || 0;
+          renderStage();
+          renderCatalogList();
+          document.getElementById("singlePlayerStage")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+    }
+
+    async function initMusic() {
       if (supabaseClient) {
         try {
           const { data, error } = await supabaseClient
@@ -552,43 +707,16 @@
             .order("sort_order", { ascending: true });
 
           if (!error && Array.isArray(data) && data.length > 0) {
-            releases = data;
+            releasesData = data;
           }
         } catch (err) {
           console.warn("Using fallback catalog:", err);
         }
       }
 
-      catalogEl.innerHTML = releases.map((item) => {
-        const spotifyCard = buildPlatformCard({
-          platformName: "Spotify",
-          targetUrl: getSpotifyTargetUrl(item),
-          embedUrl: parseSpotifyEmbed(item.spotify_url),
-          item,
-          actionLabel: "Open in Spotify"
-        });
-
-        const tidalCard = buildPlatformCard({
-          platformName: "TIDAL",
-          targetUrl: getTidalTargetUrl(item),
-          embedUrl: parseTidalEmbed(item.tidal_url),
-          item,
-          actionLabel: "Listen on TIDAL"
-        });
-
-        return `
-          <article class="release-block">
-            <div class="release-header">
-              <h2 class="release-title">${escapeHtml(item.title)}</h2>
-              <span class="release-meta">${escapeHtml(item.artist_name || "ANDER")} &bull; ${escapeHtml(item.release_type || "Single")} &bull; ${escapeHtml(item.release_year || "2026")}</span>
-            </div>
-            <div class="dual-player-grid">
-              ${spotifyCard}
-              ${tidalCard}
-            </div>
-          </article>
-        `;
-      }).join("");
+      activeIndex = 0;
+      renderStage();
+      renderCatalogList();
     }
 
     initMusic();
