@@ -61,7 +61,7 @@
     /* Wadah Pemutar Video Utama */
     .video-stage {
       padding: 1.5rem;
-      margin-bottom: 2.25rem;
+      margin-bottom: 1.75rem;
       background: rgba(10, 10, 14, 0.76);
       border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(8px);
@@ -157,14 +157,16 @@
       outline: none;
     }
 
-    /* Grid Daftar Video */
+    /* Satu Kartu Video */
     .video-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 520px;
+      gap: 1.25rem;
     }
 
     .video-card {
+      width: 100%;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(10, 10, 14, 0.72);
       backdrop-filter: blur(6px);
@@ -336,7 +338,7 @@
     }
 
     @media (max-width: 768px) {
-      .video-grid { grid-template-columns: 1fr; }
+      .video-grid { max-width: 100%; }
       .video-stage { padding: 1.1rem; }
       .top-bar { padding: 1.25rem 1.5rem; }
       .menu-items { gap: 1.25rem; }
@@ -365,7 +367,7 @@
 
       <div class="video-stage" id="videoStage">
         <div class="video-stage-header">
-          <h2 class="video-stage-title" id="videoStageTitle">Sogdai Ya</h2>
+          <h2 class="video-stage-title" id="videoStageTitle">Official Video</h2>
           <span class="video-stage-meta" id="videoStageMeta">ANDER &bull; YOUTUBE</span>
         </div>
         <div class="video-player-frame" id="videoPlayerFrame"></div>
@@ -441,18 +443,19 @@
       yearEl.textContent = new Date().getFullYear();
     }
 
+    const DEFAULT_YOUTUBE_URL = "https://www.youtube.com/watch?v=4yGWl7lwwUY";
+
     const fallbackVideos = [
       {
         id: "1",
-        title: "Sogdai Ya",
+        title: "ANDER Official Video",
         artist_name: "ANDER",
         release_year: "2026",
-        youtube_url: "https://www.youtube.com"
+        youtube_url: DEFAULT_YOUTUBE_URL
       }
     ];
 
     let videosData = fallbackVideos;
-    let activeVideoIndex = 0;
 
     function escapeHtml(value) {
       return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -477,18 +480,18 @@
     }
 
     function renderVideoStage() {
-      const item = videosData[activeVideoIndex] || videosData[0];
+      const item = videosData[0];
       if (!item) return;
 
       const titleEl = document.getElementById("videoStageTitle");
       const metaEl = document.getElementById("videoStageMeta");
       const frameEl = document.getElementById("videoPlayerFrame");
 
-      titleEl.textContent = item.title || "Sogdai Ya";
-      metaEl.textContent = `${item.artist_name || "ANDER"} • ${item.release_year || "2026"}`;
+      const videoUrl = isValidHttpUrl(item.youtube_url) ? item.youtube_url.trim() : DEFAULT_YOUTUBE_URL;
+      const ytId = extractYouTubeId(videoUrl);
 
-      const ytId = extractYouTubeId(item.youtube_url);
-      const targetUrl = isValidHttpUrl(item.youtube_url) ? item.youtube_url.trim() : "https://www.youtube.com";
+      titleEl.textContent = item.title || "ANDER Official Video";
+      metaEl.textContent = `${item.artist_name || "ANDER"} • ${item.release_year || "2026"} • YOUTUBE`;
 
       if (ytId) {
         frameEl.innerHTML = `
@@ -497,7 +500,7 @@
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
             loading="lazy"
-            title="${escapeHtml(item.title)}"
+            title="${escapeHtml(item.title || "ANDER Official Video")}"
           ></iframe>
         `;
       } else {
@@ -508,8 +511,8 @@
           <div class="video-stage-placeholder" ${posterStyle}>
             <div class="video-stage-placeholder-box">
               <span class="video-stage-meta">OFFICIAL VIDEO</span>
-              <h4>${escapeHtml(item.title)}</h4>
-              <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="yt-open-btn">Watch on YouTube</a>
+              <h4>${escapeHtml(item.title || "ANDER Official Video")}</h4>
+              <a href="${escapeHtml(videoUrl)}" target="_blank" rel="noopener noreferrer" class="yt-open-btn">Watch on YouTube</a>
             </div>
           </div>
         `;
@@ -517,41 +520,38 @@
     }
 
     function renderVideoGrid() {
+      const item = videosData[0];
       const gridEl = document.getElementById("videoGrid");
+      if (!item) return;
 
-      gridEl.innerHTML = videosData.map((item, idx) => {
-        const ytId = extractYouTubeId(item.youtube_url);
-        const thumbUrl = isValidHttpUrl(item.cover_url)
-          ? item.cover_url.trim()
-          : (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "");
-        const posterStyle = thumbUrl ? `style="background-image: url('${escapeHtml(thumbUrl)}')"` : "";
-        const isSelected = idx === activeVideoIndex;
+      const videoUrl = isValidHttpUrl(item.youtube_url) ? item.youtube_url.trim() : DEFAULT_YOUTUBE_URL;
+      const ytId = extractYouTubeId(videoUrl);
+      const thumbUrl = isValidHttpUrl(item.cover_url)
+        ? item.cover_url.trim()
+        : (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "");
+      const posterStyle = thumbUrl ? `style="background-image: url('${escapeHtml(thumbUrl)}')"` : "";
 
-        return `
-          <button
-            type="button"
-            class="video-card ${isSelected ? "is-selected" : ""}"
-            data-video-index="${idx}"
-            aria-pressed="${isSelected ? "true" : "false"}"
-          >
-            <div class="video-poster" ${posterStyle}>${thumbUrl ? "" : "WATCH ON YOUTUBE"}</div>
-            <div class="video-meta">
-              <div>
-                <h4>${escapeHtml(item.title)}</h4>
-                <span>${escapeHtml(item.artist_name || "ANDER")} &bull; ${escapeHtml(item.release_year || "2026")}</span>
-              </div>
-              <span class="video-badge">${isSelected ? "Playing" : "Select"}</span>
+      gridEl.innerHTML = `
+        <button
+          type="button"
+          class="video-card is-selected"
+          id="singleVideoCard"
+          aria-pressed="true"
+        >
+          <div class="video-poster" ${posterStyle}>${thumbUrl ? "" : "WATCH ON YOUTUBE"}</div>
+          <div class="video-meta">
+            <div>
+              <h4>${escapeHtml(item.title || "ANDER Official Video")}</h4>
+              <span>${escapeHtml(item.artist_name || "ANDER")} &bull; ${escapeHtml(item.release_year || "2026")}</span>
             </div>
-          </button>
-        `;
-      }).join("");
+            <span class="video-badge">Playing</span>
+          </div>
+        </button>
+      `;
 
-      gridEl.querySelectorAll("[data-video-index]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeVideoIndex = Number(btn.getAttribute("data-video-index")) || 0;
-          renderVideoStage();
-          renderVideoGrid();
-        });
+      document.getElementById("singleVideoCard")?.addEventListener("click", () => {
+        renderVideoStage();
+        document.getElementById("videoStage")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     }
 
@@ -564,17 +564,17 @@
             .eq("artist_slug", "ander")
             .eq("is_published", true)
             .not("youtube_url", "is", null)
-            .order("sort_order", { ascending: true });
+            .order("sort_order", { ascending: true })
+            .limit(1);
 
           if (!error && Array.isArray(data) && data.length > 0) {
-            videosData = data;
+            videosData = [data[0]];
           }
         } catch (err) {
-          console.warn("Using fallback videos:", err);
+          console.warn("Using fallback video:", err);
         }
       }
 
-      activeVideoIndex = 0;
       renderVideoStage();
       renderVideoGrid();
     }
