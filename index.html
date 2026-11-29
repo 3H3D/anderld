@@ -63,52 +63,21 @@
       font-weight: 900;
       letter-spacing: 0.05em;
       line-height: 0.96;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.75rem;
       text-transform: uppercase;
       text-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
     }
 
     .tagline {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.24em;
       color: #d4d4d8;
-      margin-bottom: 2.25rem;
       text-transform: uppercase;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
     }
 
-    /* Ikon Sosial & Streaming Resmi di Tengah */
-    .artist-socials {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-    }
-
-    .icon-social {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #bbbbbb;
-      transition: color 0.2s ease, transform 0.2s ease;
-    }
-
-    .icon-social svg {
-      width: 24px;
-      height: 24px;
-      fill: currentColor;
-      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.8));
-    }
-
-    .icon-social:hover, .icon-social:focus-visible {
-      color: #ffffff;
-      transform: translateY(-2px);
-      outline: none;
-    }
-
-    /* Footer Model Baru + Tautan Legal */
+    /* Footer Model Baru + Ikon Sosial & Tautan Legal */
     .site-footer {
       position: relative;
       width: 100%;
@@ -116,7 +85,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.9rem;
+      gap: 1rem;
       padding: 1.5rem 1rem 0.4rem;
       text-align: center;
     }
@@ -129,6 +98,35 @@
       right: 10%;
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+    }
+
+    .footer-media-icons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .footer-icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #8e8e95;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-icon-link svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+    }
+
+    .footer-icon-link:hover,
+    .footer-icon-link:focus-visible {
+      color: #ffffff;
+      transform: translateY(-2px);
+      outline: none;
     }
 
     .footer-links {
@@ -172,7 +170,7 @@
       .full-screen-center { padding: calc(70px + 2rem) 1.5rem 1.75rem; }
       .top-bar { padding: 1.25rem 1.5rem; }
       .menu-items { gap: 1.25rem; }
-      .artist-socials { gap: 1.25rem; }
+      .footer-media-icons { gap: 0.95rem; }
       .footer-links { gap: 0.5rem; }
     }
   </style>
@@ -196,32 +194,32 @@
     <div class="center-box">
       <h1 class="main-title">ANDER</h1>
       <p class="tagline">SINGER &bull; SONGWRITER</p>
-
-      <div class="artist-socials" aria-label="Official Profiles">
-        <!-- Spotify -->
-        <a href="https://open.spotify.com/artist/4M9kCzOOtJrz94ZlqyiZ5g" target="_blank" rel="noopener noreferrer" class="icon-social" aria-label="Spotify" title="Spotify">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.521 17.34c-.24.359-.721.48-1.081.24-2.999-1.8-6.78-2.221-11.22-1.2-.42.12-.84-.18-.96-.6-.12-.42.18-.84.6--.96 4.801-1.08 9.001-.6 12.36 1.44.36.24.48.72.3 1.08zm1.44-3.84c-.3.48-.9.6-1.38.3-3.42-2.1-8.58-2.7-12.6-1.5-.54.18-1.08-.12-1.26-.66-.18-.54.12-1.08.66-1.26 4.56-1.38 10.32-.72 14.34 1.74.48.3.6 9-.06 1.38zm.12-4.02C15 7.32 8.7 7.08 5.04 8.22c-.66.18-1.38-.18-1.56-.84-.18-.66.18-1.38.84-1.56C8.7 4.5 15.9 4.8 20.28 7.38c.6.36.78 1.14.42 1.74-.36.6-1.14.78-1.74.42z"/></svg>
-        </a>
-        <!-- TIDAL -->
-        <a href="https://tidal.com/artist/ander/84814563" target="_blank" rel="noopener noreferrer" class="icon-social" aria-label="TIDAL" title="TIDAL">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6L8.4 7.2 12 10.8l3.6-3.6L12 3.6zm-7.2 3.6L1.2 10.8l3.6 3.6 3.6-3.6-3.6-3.6zm14.4 0l-3.6 3.6 3.6 3.6 3.6-3.6-3.6-3.6zM12 10.8l-3.6 3.6L12 18l3.6-3.6L12 10.8z"/></svg>
-        </a>
-        <!-- Instagram -->
-        <a href="https://www.instagram.com/anderr05" target="_blank" rel="noopener noreferrer" class="icon-social" aria-label="Instagram" title="Instagram">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </a>
-        <!-- TikTok -->
-        <a href="https://www.tiktok.com/@ander.058" target="_blank" rel="noopener noreferrer" class="icon-social" aria-label="TikTok" title="TikTok">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-        </a>
-        <!-- Facebook -->
-        <a href="https://www.facebook.com/Anderr05" target="_blank" rel="noopener noreferrer" class="icon-social" aria-label="Facebook" title="Facebook">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
-        </a>
-      </div>
     </div>
 
     <footer class="site-footer">
+      <div class="footer-media-icons" aria-label="Official Profiles">
+        <!-- Spotify -->
+        <a href="https://open.spotify.com/artist/4M9kCzOOtJrz94ZlqyiZ5g" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Spotify" title="Spotify">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.521 17.34c-.24.359-.721.48-1.081.24-2.999-1.8-6.78-2.221-11.22-1.2-.42.12-.84-.18-.96-.6-.12-.42.18-.84.6--.96 4.801-1.08 9.001-.6 12.36 1.44.36.24.48.72.3 1.08zm1.44-3.84c-.3.48-.9.6-1.38.3-3.42-2.1-8.58-2.7-12.6-1.5-.54.18-1.08-.12-1.26-.66-.18-.54.12-1.08.66-1.26 4.56-1.38 10.32-.72 14.34 1.74.48.3.6 9-.06 1.38zm.12-4.02C15 7.32 8.7 7.08 5.04 8.22c-.66.18-1.38-.18-1.56-.84-.18-.66.18-1.38.84-1.56C8.7 4.5 15.9 4.8 20.28 7.38c.6.36.78 1.14.42 1.74-.36.6-1.14.78-1.74.42z"/></svg>
+        </a>
+        <!-- TIDAL -->
+        <a href="https://tidal.com/artist/ander/84814563" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="TIDAL" title="TIDAL">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6L8.4 7.2 12 10.8l3.6-3.6L12 3.6zm-7.2 3.6L1.2 10.8l3.6 3.6 3.6-3.6-3.6-3.6zm14.4 0l-3.6 3.6 3.6 3.6 3.6-3.6-3.6-3.6zM12 10.8l-3.6 3.6L12 18l3.6-3.6L12 10.8z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/anderr05" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com/@ander.058" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        </a>
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/Anderr05" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+        </a>
+      </div>
+
       <div class="footer-links">
         <a href="https://ferwap.com/privacy">Privacy</a>
         <a href="https://ferwap.com/terms">Terms</a>
