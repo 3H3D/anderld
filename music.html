@@ -64,22 +64,28 @@
       gap: 1.15rem;
     }
 
-    .track-item {
+    .track-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.35rem 1.5rem;
+      background: rgba(10, 10, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(6px);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .track-card:hover {
+      border-color: rgba(255, 255, 255, 0.34);
+      background: rgba(16, 16, 22, 0.85);
+    }
+
+    .track-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 1.25rem;
-      padding: 1.35rem 1.5rem;
-      background: rgba(10, 10, 14, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(6px);
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
-    }
-
-    .track-item:hover {
-      border-color: rgba(255, 255, 255, 0.34);
-      background: rgba(16, 16, 22, 0.82);
     }
 
     .track-left {
@@ -142,6 +148,7 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 999px;
+      cursor: pointer;
       transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
     }
 
@@ -152,6 +159,20 @@
       border-color: #ffffff;
       transform: translateY(-1px);
       outline: none;
+    }
+
+    .spotify-embed-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #09090b;
+    }
+
+    .spotify-embed-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 80px;
+      border: 0;
     }
 
     .loading-text {
@@ -251,7 +272,8 @@
     }
 
     @media (max-width: 768px) {
-      .track-item { flex-direction: column; align-items: flex-start; padding: 1.15rem; }
+      .track-top { flex-direction: column; align-items: flex-start; }
+      .track-card { padding: 1.15rem; }
       .track-dsps { margin-left: 0; }
       .top-bar { padding: 1.25rem 1.5rem; }
       .menu-items { gap: 1.25rem; }
@@ -341,42 +363,9 @@
         : null;
 
     const fallbackReleases = [
-      {
-        id: "1",
-        title: "TORU RE",
-        release_type: "Single",
-        release_year: "2026",
-        spotify_url: "https://open.spotify.com",
-        apple_url: "https://music.apple.com",
-        youtube_url: "https://music.youtube.com",
-        amazon_url: "https://music.amazon.com",
-        deezer_url: "https://www.deezer.com",
-        soundcloud_url: "https://soundcloud.com"
-      },
-      {
-        id: "2",
-        title: "Kwiregtori",
-        release_type: "Single",
-        release_year: "2026",
-        spotify_url: "https://open.spotify.com",
-        apple_url: "https://music.apple.com",
-        youtube_url: "https://music.youtube.com",
-        amazon_url: "https://music.amazon.com",
-        deezer_url: "https://www.deezer.com",
-        soundcloud_url: "https://soundcloud.com"
-      },
-      {
-        id: "3",
-        title: "Sogdai Ya",
-        release_type: "Single",
-        release_year: "2026",
-        spotify_url: "https://open.spotify.com",
-        apple_url: "https://music.apple.com",
-        youtube_url: "https://music.youtube.com",
-        amazon_url: "https://music.amazon.com",
-        deezer_url: "https://www.deezer.com",
-        soundcloud_url: "https://soundcloud.com"
-      }
+      { id: "1", title: "TORU RE", artist_name: "ANDER", release_type: "Single", release_year: "2026" },
+      { id: "2", title: "Kwiregtori", artist_name: "ANDER", release_type: "Single", release_year: "2026" },
+      { id: "3", title: "Sogdai Ya", artist_name: "ANDER", release_type: "Single", release_year: "2026" }
     ];
 
     function escapeHtml(value) {
@@ -389,7 +378,40 @@
       }[ch]));
     }
 
+    function isValidHttpUrl(url) {
+      if (typeof url !== "string") return false;
+      const trimmed = url.trim();
+      return trimmed.length > 0 && /^https?:\/\//i.test(trimmed);
+    }
+
+    function getTrackSearchUrl(storeKey, title, artist) {
+      const q = encodeURIComponent(`${title} ${artist || "ANDER"}`.trim());
+      switch (storeKey) {
+        case "spotify_url":
+          return `https://open.spotify.com/search/${q}`;
+        case "apple_url":
+          return `https://music.apple.com/search?term=${q}`;
+        case "youtube_url":
+          return `https://music.youtube.com/search?q=${q}`;
+        case "amazon_url":
+          return `https://music.amazon.com/search/${q}`;
+        case "deezer_url":
+          return `https://www.deezer.com/search/${q}`;
+        case "soundcloud_url":
+          return `https://soundcloud.com/search?q=${q}`;
+        default:
+          return `https://open.spotify.com/search/${q}`;
+      }
+    }
+
+    function extractSpotifyTrackId(spotifyUrl) {
+      if (!isValidHttpUrl(spotifyUrl)) return "";
+      const match = spotifyUrl.trim().match(/open\.spotify\.com\/(?:intl-[a-z]{2}\/)?track\/([a-zA-Z0-9]+)/i);
+      return match ? match[1] : "";
+    }
+
     function buildStoreLinks(item) {
+      const artist = item.artist_name || "ANDER";
       const storeMap = [
         { key: "spotify_url", label: "Spotify" },
         { key: "apple_url", label: "Apple Music" },
@@ -399,10 +421,19 @@
         { key: "soundcloud_url", label: "SoundCloud" }
       ];
 
-      return storeMap
-        .filter((s) => typeof item[s.key] === "string" && item[s.key].trim().length > 0)
-        .map((s) => `<a href="${escapeHtml(item[s.key].trim())}" target="_blank" rel="noopener noreferrer" class="dsp-pill">${s.label}</a>`)
-        .join("");
+      const pills = storeMap.map((s) => {
+        const directUrl = isValidHttpUrl(item[s.key]) ? item[s.key].trim() : getTrackSearchUrl(s.key, item.title, artist);
+        return `<a href="${escapeHtml(directUrl)}" target="_blank" rel="noopener noreferrer" class="dsp-pill">${s.label}</a>`;
+      });
+
+      const trackId = extractSpotifyTrackId(item.spotify_url);
+      if (trackId) {
+        pills.push(
+          `<button type="button" class="dsp-pill" data-toggle-embed="embed-${escapeHtml(item.id || trackId)}">Player</button>`
+        );
+      }
+
+      return pills.join("");
     }
 
     async function initMusic() {
@@ -426,29 +457,55 @@
         }
       }
 
-      catalogEl.innerHTML = releases.map((item) => {
-        const safeCover = typeof item.cover_url === "string" && /^https?:\/\//i.test(item.cover_url.trim())
-          ? escapeHtml(item.cover_url.trim())
-          : "";
+      catalogEl.innerHTML = releases.map((item, idx) => {
+        const safeCover = isValidHttpUrl(item.cover_url) ? escapeHtml(item.cover_url.trim()) : "";
         const thumbStyle = safeCover ? `style="background-image: url('${safeCover}')"` : "";
         const thumbLabel = safeCover ? "" : "ANDER";
         const storeLinksHtml = buildStoreLinks(item);
+        const trackId = extractSpotifyTrackId(item.spotify_url);
+        const embedId = `embed-${escapeHtml(item.id || idx)}`;
+
+        const embedHtml = trackId
+          ? `
+            <div class="spotify-embed-wrap" id="${embedId}" hidden>
+              <iframe
+                src="https://open.spotify.com/embed/track/${encodeURIComponent(trackId)}?utm_source=generator&theme=0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                title="Spotify player for ${escapeHtml(item.title)}"
+              ></iframe>
+            </div>
+          `
+          : "";
 
         return `
-          <article class="track-item">
-            <div class="track-left">
-              <div class="track-thumb" ${thumbStyle}>${thumbLabel}</div>
-              <div class="track-details">
-                <h4>${escapeHtml(item.title)}</h4>
-                <span>${escapeHtml(item.release_type || "Single")} &bull; ${escapeHtml(item.release_year || "2026")}</span>
+          <article class="track-card">
+            <div class="track-top">
+              <div class="track-left">
+                <div class="track-thumb" ${thumbStyle}>${thumbLabel}</div>
+                <div class="track-details">
+                  <h4>${escapeHtml(item.title)}</h4>
+                  <span>${escapeHtml(item.release_type || "Single")} &bull; ${escapeHtml(item.release_year || "2026")}</span>
+                </div>
+              </div>
+              <div class="track-dsps" aria-label="Music stores for ${escapeHtml(item.title)}">
+                ${storeLinksHtml}
               </div>
             </div>
-            <div class="track-dsps" aria-label="Music stores for ${escapeHtml(item.title)}">
-              ${storeLinksHtml}
-            </div>
+            ${embedHtml}
           </article>
         `;
       }).join("");
+
+      catalogEl.querySelectorAll("[data-toggle-embed]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-toggle-embed");
+          const wrap = document.getElementById(targetId);
+          if (wrap) {
+            wrap.hidden = !wrap.hidden;
+          }
+        });
+      });
     }
 
     initMusic();
